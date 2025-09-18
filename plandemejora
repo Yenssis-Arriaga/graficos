@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicadores de Logro</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            color: #2c3e50;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+        .chart-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .chart-wrapper {
+            width: 400px;
+            height: 400px;
+            position: relative;
+        }
+        .indicators-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .indicators-table th, .indicators-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .indicators-table th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 600;
+        }
+        .indicators-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .indicators-table tr:hover {
+            background-color: #f1f5f9;
+        }
+        .progress-cell {
+            width: 30%;
+        }
+        .progress-bar {
+            height: 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            transition: width 1s ease-in-out;
+            width: 0;
+        }
+        .progress-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .chart-wrapper {
+                width: 300px;
+                height: 300px;
+            }
+            .indicators-table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Indicadores de Logro de la Base de Datos.</h1>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-wrapper">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+        
+        <table class="indicators-table">
+            <thead>
+                <tr>
+                    <th>Indicador</th>
+                    <th class="progress-cell">Meta (%)</th>
+                    <th>Progreso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Diseño y validación de la base de datos completado en tiempo y forma</td>
+                    <td>100%</td>
+                    <td class="progress-cell">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-value="100"></div>
+                            <div class="progress-text">100%</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Reducción del tiempo en gestión de procesos</td>
+                    <td>60%</td>
+                    <td class="progress-cell">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-value="60"></div>
+                            <div class="progress-text">60%</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Precisión del control administrativo</td>
+                    <td>98%</td>
+                    <td class="progress-cell">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-value="98"></div>
+                            <div class="progress-text">98%</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Tasa de cumplimiento de evaluaciones de desempeño</td>
+                    <td>100%</td>
+                    <td class="progress-cell">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-value="100"></div>
+                            <div class="progress-text">100%</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Nivel de satisfacción del usuario (encuesta interna)</td>
+                    <td>85%</td>
+                    <td class="progress-cell">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-value="85"></div>
+                            <div class="progress-text">85%</div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="footer">
+            <p>Gráfico de Indicadores de Gestión - Metas establecidas</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Datos para el gráfico circular
+            const data = {
+                labels: [
+                    'Diseño BD (100%)',
+                    'Reducción tiempo (60%)',
+                    'Precisión control (98%)',
+                    'Cumplimiento evaluaciones (100%)',
+                    'Satisfacción usuario (85%)'
+                ],
+                datasets: [{
+                    data: [100, 60, 98, 100, 85],
+                    backgroundColor: [
+                        '#3498db',
+                        '#2ecc71',
+                        '#9b59b6',
+                        '#e74c3c',
+                        '#f1c40f'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2,
+                    hoverOffset: 15
+                }]
+            };
+            
+            // Opciones del gráfico
+            const options = {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 13,
+                                family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.label}: ${context.raw}%`;
+                            }
+                        }
+                    }
+                }
+            };
+            
+            // Crear el gráfico circular
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            const pieChart = new Chart(ctx, {
+                type: 'pie',
+                data: data,
+                options: options
+            });
+            
+            // Animar las barras de progreso
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                const value = bar.getAttribute('data-value');
+                setTimeout(() => {
+                    bar.style.width = value + '%';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
